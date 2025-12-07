@@ -26,6 +26,9 @@ export default function TodayDashboard() {
   const [error, setError] = useState<string | null>(null);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
 
+  //------------------------------
+  // Fetch today's tasks
+  //------------------------------
   async function fetchTasks() {
     setLoading(true);
     setError(null);
@@ -57,6 +60,9 @@ export default function TodayDashboard() {
     }
   }
 
+  //------------------------------
+  // Mark task as complete
+  //------------------------------
   async function markComplete(id: string) {
     try {
       setUpdatingId(id);
@@ -88,6 +94,7 @@ export default function TodayDashboard() {
   if (loading) return <div>Loading tasks...</div>;
   if (error) return <div style={{ color: "red" }}>{error}</div>;
 
+  // Render today's tasks
   return (
     <main style={{ padding: "1.5rem" }}>
       <h1>Today&apos;s Tasks</h1>
