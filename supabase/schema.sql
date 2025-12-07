@@ -68,3 +68,18 @@ create table if not exists public.tasks (
 create index if not exists idx_tasks_tenant_id on public.tasks(tenant_id);
 create index if not exists idx_tasks_due_at on public.tasks(due_at);
 create index if not exists idx_tasks_status on public.tasks(status);
+
+-- Teams table
+create table if not exists public.teams (
+  id uuid primary key default gen_random_uuid(),
+  tenant_id uuid not null,
+  name text not null
+);
+
+-- Mapping between users and teams
+create table if not exists public.user_teams (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null,
+  team_id uuid not null references public.teams(id) on delete cascade,
+  tenant_id uuid not null
+);
